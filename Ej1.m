@@ -12,7 +12,7 @@ function [VS, VR, VZL, R] = get_user_input()
     VS = input('Ingrese el valor de |V_S| [V]: ');
     VR = input('Ingrese el valor de |V_R| [V]: ');
     VZL = input('Ingrese el valor de |V_ZL| [V]: ');
-    R  = input('Ingrese el valor de R [Ohm]: ');
+    R  = input('Ingrese el valor de R [Ohm](Note que este R no forma parte de ZL): ');
 
     if VS <= 0 || VR <= 0 || VZL <= 0 || R <= 0
       fprintf('Todos los valores deben ser positivos y R > 0.\n');
@@ -20,7 +20,7 @@ function [VS, VR, VZL, R] = get_user_input()
     endif
 
     if VS > VR + VZL
-      fprintf('Error: debe cumplirse VS > VR + VZL. Intente nuevamente.\n');
+      fprintf('Error: debe cumplirse VS < VR + VZL. Intente nuevamente.\n');
       continue;
     endif
 
